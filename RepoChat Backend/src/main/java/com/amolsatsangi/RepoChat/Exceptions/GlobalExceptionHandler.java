@@ -18,7 +18,6 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    /** JSON body returned for every error. */
     public record ErrorResponse(Instant timestamp, int status, String error, String message, String path) {}
 
     @ExceptionHandler(BadRequestException.class)
@@ -36,7 +35,6 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.UNAUTHORIZED, ex.getMessage(), req);
     }
 
-    /** @Valid failures on request bodies become 400 with the field errors listed. */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException ex, HttpServletRequest req) {
         String message = ex.getBindingResult().getFieldErrors().stream()
@@ -45,7 +43,6 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, message, req);
     }
 
-    /** Anything unexpected: log it, but don't leak internals to the client. */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGeneric(Exception ex, HttpServletRequest req) {
         log.error("Unhandled error on {}", req.getRequestURI(), ex);
