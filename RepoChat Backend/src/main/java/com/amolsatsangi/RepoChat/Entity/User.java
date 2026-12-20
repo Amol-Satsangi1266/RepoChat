@@ -22,7 +22,10 @@ public class User {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @Column(nullable = false, unique = true)
     private long githubId;
+
+
 
     private String githubUsername;
 
@@ -30,6 +33,7 @@ public class User {
 
     private String avatarUrl;
 
+    @Column(columnDefinition = "TEXT")
     private String accessToken;
 
     private  String tokenScopes;
