@@ -3,7 +3,6 @@ import type { NextRequest } from "next/server";
 
 import { AUTH_COOKIE } from "@/lib/auth-cookie";
 
-// Runs on the Next.js server BEFORE a page renders (Next 16 renamed
 // "middleware" to "proxy"). It only does fast, optimistic redirects based on
 // the hint cookie; the backend still verifies the real session on every call.
 export function proxy(request: NextRequest) {

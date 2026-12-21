@@ -8,7 +8,6 @@ export type User = {
   avatarUrl: string | null;
 };
 
-// Matches GlobalExceptionHandler.ErrorResponse on the backend.
 type ErrorResponse = {
   timestamp: string;
   status: number;
