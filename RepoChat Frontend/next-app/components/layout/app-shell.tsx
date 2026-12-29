@@ -82,13 +82,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-b bg-background/80 px-4 backdrop-blur">
-        <Link href="/dashboard">
-          <BrandMark />
-        </Link>
-        <div className="flex items-center gap-2">
-          <ModeToggle />
-          <UserMenu user={user} />
+      <header className="sticky top-0 z-20 border-b bg-background/70 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
+          <Link href="/dashboard">
+            <BrandMark />
+          </Link>
+          <div className="flex items-center gap-2">
+            <ModeToggle />
+            <UserMenu user={user} />
+          </div>
         </div>
       </header>
       <main className="flex-1">{children}</main>

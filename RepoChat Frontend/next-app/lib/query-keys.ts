@@ -4,7 +4,7 @@
 export const queryKeys = {
   me: ["me"] as const,
 
-  // Ready for the next step (repo list / one repo). Unused until then.
+  // all = the repo list, detail = one repo.
   repos: {
     all: ["repos"] as const,
     detail: (repoId: string) => ["repos", repoId] as const,

@@ -1,38 +1,8 @@
 "use client";
 
-import { FolderGit2 } from "lucide-react";
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { GitHubIcon } from "@/components/icons/github-icon";
+import { RepositoriesCard } from "@/components/repos/repositories-card";
 import { useAuth } from "@/hooks/use-auth";
-
-// Placeholder until the backend has a repos endpoint.
-function RepositoriesCard() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Your repositories</CardTitle>
-        <CardDescription>
-          Pick a repository to index, then chat with its code.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed py-12 text-center">
-          <FolderGit2 className="size-8 text-muted-foreground" />
-          <p className="font-medium">No repositories yet</p>
-          <p className="text-sm text-muted-foreground">
-            Your GitHub repositories will appear here.
-          </p>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
 
 export default function DashboardPage() {
   // AppShell (from layout.tsx) only renders this page once the user is loaded,
@@ -41,15 +11,26 @@ export default function DashboardPage() {
   if (!user) return null;
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
-      <div>
-        <h1 className="text-2xl font-semibold">
-          Welcome back, {user.displayName || user.username} 👋
-        </h1>
-        <p className="text-muted-foreground">Here&apos;s your RepoChat dashboard.</p>
-      </div>
+    <>
+      <section className="border-b">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-3 px-4 py-10">
+          <span className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs text-muted-foreground">
+            <GitHubIcon className="size-3.5 text-primary" />
+            Signed in as @{user.username}
+          </span>
+          <h1 className="text-3xl font-semibold tracking-tight text-balance">
+            Welcome back,{" "}
+            <span className="text-primary">
+              {user.displayName || user.username}
+            </span>
+          </h1>
+          <p className="text-muted-foreground">
+            Here&apos;s your RepoChat dashboard.
+          </p>
+        </div>
+      </section>
 
       <RepositoriesCard />
-    </div>
+    </>
   );
 }

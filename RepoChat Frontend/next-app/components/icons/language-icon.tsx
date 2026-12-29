@@ -19,6 +19,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   HTML: "#e34c26",
   CSS: "#663399",
   Shell: "#89e051",
+  "Jupyter Notebook": "#DA5B0B",
 };
 
 const FALLBACK_COLOR = "#8b8b8b";
@@ -40,5 +41,49 @@ export function LanguageIcon({
       className={cn("inline-block size-3 shrink-0 rounded-full", className)}
       style={{ backgroundColor: color }}
     />
+  );
+}
+
+// Short text for the tile. Languages not listed use their first two letters.
+const SHORT_NAMES: Record<string, string> = {
+  Java: "Jv",
+  Kotlin: "Kt",
+  TypeScript: "TS",
+  JavaScript: "JS",
+  Python: "Py",
+  Rust: "Rs",
+  "C++": "C++",
+  "C#": "C#",
+  Ruby: "Rb",
+  PHP: "PHP",
+  HTML: "<>",
+  CSS: "#",
+  Shell: "$_",
+  "Jupyter Notebook": "Nb",
+};
+
+// Bright backgrounds that need dark text to stay readable.
+const LIGHT_COLORS = ["JavaScript", "Kotlin", "Go", "Rust", "C++", "Swift", "Dart", "Shell"];
+
+// The solid colored square at the top of a repo card, e.g. a yellow "JS".
+export function LanguageTile({
+  language,
+  className,
+}: {
+  language: string;
+  className?: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "flex size-10 shrink-0 items-center justify-center rounded-xl font-mono text-sm font-bold",
+        LIGHT_COLORS.includes(language) ? "text-black" : "text-white",
+        className
+      )}
+      style={{ backgroundColor: LANGUAGE_COLORS[language] ?? "#5f6b65" }}
+    >
+      {SHORT_NAMES[language] ?? language.slice(0, 2)}
+    </span>
   );
 }

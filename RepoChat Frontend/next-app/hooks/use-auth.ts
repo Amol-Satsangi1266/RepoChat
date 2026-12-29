@@ -23,7 +23,9 @@ export function useAuth() {
 
   const isUnauthorized =
     query.error instanceof ApiError && query.error.status === 401;
-  const isAuthenticated = !!query.data;
+  // When a session expires, TanStack keeps the old user in `data` next to the
+  // new 401 error, so having data alone doesn't mean "still logged in".
+  const isAuthenticated = !!query.data && !isUnauthorized;
 
   // Keep the proxy's hint cookie in line with what the backend says.
   // (Clearing on 401 matters: a stale hint would bounce /login -> /dashboard.)

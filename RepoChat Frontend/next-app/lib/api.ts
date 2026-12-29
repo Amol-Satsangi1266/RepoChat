@@ -8,6 +8,41 @@ export type User = {
   avatarUrl: string | null;
 };
 
+// Matches the backend's IndexStatus enum.
+export type IndexStatus = "PENDING" | "INDEXING" | "INDEXED" | "FAILED";
+
+// Matches Dto/RepositoryResponse.java. Instant -> ISO date string.
+export type Repo = {
+  id: string;
+  githubRepoId: number;
+  owner: string;
+  name: string;
+  fullName: string;
+  isPrivate: boolean;
+  defaultBranch: string;
+  language: string | null;
+  htmlUrl: string;
+  description: string | null;
+  indexStatus: IndexStatus;
+  indexedAt: string | null;
+  chunkCount: number;
+  filesTotal: number;
+  filesProcessed: number;
+  errorMessage: string | null;
+  pushedAt: string | null; // last push on GitHub, null until the first sync
+};
+
+// Matches Dto/IndexStatusResponse.java.
+export type RepoIndexStatus = {
+  repoId: string;
+  status: IndexStatus;
+  filesTotal: number;
+  filesProcessed: number;
+  chunkCount: number;
+  indexedAt: string | null;
+  errorMessage: string | null;
+};
+
 type ErrorResponse = {
   timestamp: string;
   status: number;
@@ -75,4 +110,24 @@ export function getMe() {
 // POST /api/auth/logout -> 204. Spring Security's logout expects POST.
 export function logout() {
   return apiFetch<void>("/api/auth/logout", { method: "POST" });
+}
+
+// GET /api/repos -> repos already saved in our database (fast, no GitHub call).
+export function getRepos() {
+  return apiFetch<Repo[]>("/api/repos");
+}
+
+// POST /api/repos/sync -> fetch from GitHub, save, return the new list (slower).
+export function syncRepos() {
+  return apiFetch<Repo[]>("/api/repos/sync", { method: "POST" });
+}
+
+// GET /api/repos/{id} -> one repo. Throws ApiError(404) if it isn't yours.
+export function getRepo(repoId: string) {
+  return apiFetch<Repo>(`/api/repos/${repoId}`);
+}
+
+// GET /api/repos/{id}/status -> indexing progress of one repo.
+export function getRepoStatus(repoId: string) {
+  return apiFetch<RepoIndexStatus>(`/api/repos/${repoId}/status`);
 }
