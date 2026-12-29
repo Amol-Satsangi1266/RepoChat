@@ -1,6 +1,7 @@
 package com.amolsatsangi.RepoChat.Service;
 
 import com.amolsatsangi.RepoChat.Entity.User;
+import com.amolsatsangi.RepoChat.Exceptions.NotFoundException;
 import com.amolsatsangi.RepoChat.Repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.encrypt.TextEncryptor;
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Map;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -22,6 +24,16 @@ public class UserService {
 
     public String decryptAccessToken(String encryptedAccessToken) {
         return textEncryptor.decrypt(encryptedAccessToken);
+    }
+
+    @Transactional(readOnly = true)
+    public User requiredById(UUID userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new NotFoundException("User not found: " + userId));
+    }
+
+    public String decryptAccessToken(User user) {
+        return decryptAccessToken(user.getAccessToken());
     }
 
 
