@@ -45,6 +45,9 @@ public class Repository {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    // Last push on GitHub (not our own updatedAt). Null until the repo has been synced.
+    private Instant pushedAt;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private IndexStatus indexStatus = IndexStatus.PENDING;

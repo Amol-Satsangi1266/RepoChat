@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -54,6 +55,7 @@ public class RepoService {
             repo.setLanguage(toStr(remote.get("language")));
             repo.setHtmlUrl(toStr(remote.get("html_url")));
             repo.setDescription(toStr(remote.get("description")));
+            repo.setPushedAt(toInstant(remote.get("pushed_at")));
 
             toSave.add(repo);
         }
@@ -64,7 +66,7 @@ public class RepoService {
 
     @Transactional(readOnly = true)
     public List<RepositoryResponse> listSorted(UUID userId) {
-        return repositoryRepository.findByUserIdOrderByFullNameAsc(userId)
+        return repositoryRepository.findRecentlyPushed(userId)
                 .stream()
                 .map(RepositoryResponse::from)
                 .toList();
@@ -98,6 +100,11 @@ public class RepoService {
 
     private static String toStr(Object value) {
         return value == null ? null : String.valueOf(value);
+    }
+
+    // GitHub sends dates like "2026-12-28T10:00:00Z".
+    private static Instant toInstant(Object value) {
+        return value == null ? null : Instant.parse(String.valueOf(value));
     }
 
     private static Long toLong(Object value) {

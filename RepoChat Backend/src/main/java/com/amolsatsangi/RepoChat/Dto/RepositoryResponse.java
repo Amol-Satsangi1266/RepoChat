@@ -23,7 +23,8 @@ public record RepositoryResponse(
         int chunkCount,
         int filesTotal,
         int filesProcessed,
-        String errorMessage
+        String errorMessage,
+        Instant pushedAt
 ) {
     public static RepositoryResponse from(Repository repo) {
         return new RepositoryResponse(
@@ -42,6 +43,7 @@ public record RepositoryResponse(
                 repo.getChunkCount(),
                 repo.getFilesTotal(),
                 repo.getFilesProcessed(),
-                repo.getErrorMessage());
+                repo.getErrorMessage(),
+                repo.getPushedAt());
     }
 }
