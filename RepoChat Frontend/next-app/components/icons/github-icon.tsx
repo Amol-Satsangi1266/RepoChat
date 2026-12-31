@@ -1,7 +1,6 @@
 import type { SVGProps } from "react";
 
-// GitHub logo. lucide-react v1 has no brand icons, so this is an inline SVG.
-// Uses currentColor, so it follows the text color (works in light and dark mode).
+
 export function GitHubIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
