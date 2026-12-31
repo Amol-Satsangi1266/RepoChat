@@ -12,6 +12,7 @@ import { ApiError } from "@/lib/api";
 import { queryKeys } from "@/lib/query-keys";
 
 function createQueryClient() {
+
   // If any request says 401, the session has ended. Ask /me again, and
   // RequireAuth then sees the 401 and sends the user to /login.
   const recheckLogin = (error: Error) => {
@@ -20,6 +21,7 @@ function createQueryClient() {
     }
   };
 
+
   const client: QueryClient = new QueryClient({
     queryCache: new QueryCache({
       onError: (error, query) => {
@@ -27,6 +29,7 @@ function createQueryClient() {
         if (query.queryKey[0] !== queryKeys.me[0]) recheckLogin(error);
       },
     }),
+    
     mutationCache: new MutationCache({ onError: recheckLogin }),
   });
 
