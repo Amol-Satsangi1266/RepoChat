@@ -4,20 +4,14 @@ import React from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, ShieldCheck } from "lucide-react";
 
 import { GitHubIcon } from "@/components/icons/github-icon";
+import { RepoChatIcon } from "@/components/icons/repochat-icon";
 import { BrandMark } from "@/components/layout/app-shell";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { useAuth } from "@/hooks/use-auth";
 import { getGithubLoginUrl } from "@/lib/api";
@@ -54,23 +48,41 @@ function LoginContent() {
   }, [isAuthenticated, router]);
 
   return (
-    <div className="relative flex min-h-svh items-center justify-center p-6">
-      <div className="absolute top-4 right-4">
-        <ModeToggle />
-      </div>
+    <div className="relative isolate flex min-h-svh flex-col">
+      {/* Still background: faint grid lines that fade out, plus a soft green glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] mask-[radial-gradient(ellipse_at_center,black,transparent_70%)] bg-size-[48px_48px] bg-center opacity-60"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(480px_circle_at_center,color-mix(in_oklab,var(--primary)_12%,transparent),transparent)]"
+      />
 
-      <div className="flex w-full max-w-sm flex-col items-center gap-6">
-        <BrandMark />
+      <header className="border-b bg-background">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
+          <Link href="/">
+            <BrandMark />
+          </Link>
+          <ModeToggle />
+        </div>
+      </header>
 
-        <Card className="w-full">
-          <CardHeader className="text-center">
-            <CardTitle className="text-xl">Welcome to RepoChat</CardTitle>
-            <CardDescription>
+      <main className="flex flex-1 items-center justify-center px-4 py-10">
+        <div className="w-full max-w-md rounded-2xl border bg-card">
+          <div className="flex flex-col items-center gap-2 px-6 pt-8 pb-6 text-center sm:px-8">
+            <span className="mb-2 flex size-12 items-center justify-center rounded-xl bg-primary/15 text-primary">
+              <RepoChatIcon className="size-7" />
+            </span>
+            <h1 className="text-2xl font-semibold tracking-tight">
+              Welcome to <span className="text-primary">RepoChat</span>
+            </h1>
+            <p className="text-sm text-muted-foreground">
               Sign in with GitHub to chat with your repositories.
-            </CardDescription>
-          </CardHeader>
+            </p>
+          </div>
 
-          <CardContent className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 px-6 pb-8 sm:px-8">
             {errorMessage && (
               <Alert variant="destructive">
                 <AlertCircle />
@@ -88,13 +100,14 @@ function LoginContent() {
               <GitHubIcon className="size-5" />
               Continue with GitHub
             </Link>
-          </CardContent>
-        </Card>
+          </div>
 
-        <p className="text-center text-xs text-muted-foreground">
-          We only read repositories you choose to index.
-        </p>
-      </div>
+          <p className="flex items-center justify-center gap-2 border-t px-6 py-4 text-xs text-muted-foreground">
+            <ShieldCheck className="size-3.5 shrink-0 text-primary" />
+            We only read the code of repositories you choose to index.
+          </p>
+        </div>
+      </main>
     </div>
   );
 }
